@@ -194,4 +194,22 @@ return {
     "NMAC427/guess-indent.nvim",
     opts = {},
   },
+
+  {
+    "stevearc/aerial.nvim",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-tree/nvim-web-devicons",
+    },
+    opts = {
+      link_tree_to_folds = false,
+      keymaps = {
+        ["H"] = false,
+        ["L"] = false,
+      },
+    },
+    keys = {
+      { "<leader>a", "<cmd>AerialToggle<cr>", desc = "Toggle Aerial outline" },
+    },
+  },
 }
