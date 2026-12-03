@@ -123,4 +123,28 @@ M.map({ "n", "v" }, "<leader>Y", function()
   smart_copy("%:p")
 end, "Smart copy (absolute)")
 
+local function hardwrap(keys)
+  local tw = vim.bo.textwidth
+  if tw == 0 then
+    vim.bo.textwidth = 80
+  end
+  local ok, err = pcall(vim.cmd, "normal! " .. keys)
+  if tw == 0 then
+    vim.bo.textwidth = 0
+  end
+  if not ok then
+    vim.notify(err, vim.log.levels.ERROR)
+  end
+end
+
+M.map("n", "<leader>w", function()
+  hardwrap("gwip")
+end, "Hard-wrap paragraph")
+
+M.map("x", "<leader>w", function()
+  -- Exit visual mode first so gv reselects the range cleanly for gw.
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+  hardwrap("gvgw")
+end, "Hard-wrap selection")
+
 return M

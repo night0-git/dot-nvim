@@ -4,7 +4,5 @@ vim.opt_local.conceallevel = 2
 vim.opt_local.wrap = true
 vim.opt_local.linebreak = true
 
--- Disable hard auto-wrapping.
+-- Keep textwidth at 0 for soft-wrapped editing; manual <leader>w falls back to 80.
 vim.opt_local.textwidth = 0
-vim.opt_local.formatoptions:remove("t")
-vim.opt_local.formatoptions:remove("a")
