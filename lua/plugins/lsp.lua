@@ -59,6 +59,7 @@ return {
         "vtsls",
         "html-lsp",
         "css-lsp",
+        "neocmakelsp",
       },
     },
   },
