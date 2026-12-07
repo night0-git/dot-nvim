@@ -26,9 +26,13 @@ return {
       },
       actions = {
         files = {
+          true,
           ["ctrl-y"] = {
             fn = function(selected)
-              vim.fn.setreg("+", selected[1])
+              local entry = selected[1] and selected[1]:match("[!-~].*")
+              if entry then
+                vim.fn.setreg("+", entry)
+              end
             end,
             exec_silent = true,
           },
@@ -38,43 +42,11 @@ return {
     ---@diagnostic enable: missing-fields
 
     keys = {
-      -- { "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Find files" },
-      -- { "<leader>fr", "<cmd>FzfLua live_grep<cr>", desc = "Live grep" },
+      { "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Find files" },
+      { "<leader>fr", "<cmd>FzfLua live_grep<cr>", desc = "Live grep" },
       { "<leader>fg", "<cmd>FzfLua git_files<cr>", desc = "Find git files" },
       { "<leader>fb", "<cmd>FzfLua buffers<cr>", desc = "Find buffers" },
       { "<leader>fc", "<cmd>FzfLua colorschemes<cr>", desc = "Find colorschemes" },
-    },
-  },
-
-  {
-    "dmtrKovalenko/fff",
-    build = function()
-      require("fff.download").download_or_build_binary()
-    end,
-    opts = {
-      wrap_around = true,
-      prompt = "> ",
-      keymaps = {
-        move_up = { "<Up>", "<C-k>" },
-        move_down = { "<Down>", "<C-j>" },
-      },
-    },
-    lazy = false,
-    keys = {
-      {
-        "<leader>ff",
-        function()
-          require("fff").find_files()
-        end,
-        desc = "FFFind files",
-      },
-      {
-        "<leader>fr",
-        function()
-          require("fff").live_grep()
-        end,
-        desc = "LiFFFe grep",
-      },
     },
   },
 }
