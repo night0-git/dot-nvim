@@ -29,9 +29,15 @@ return {
           true,
           ["ctrl-y"] = {
             fn = function(selected)
-              local entry = selected[1] and selected[1]:match("[!-~].*")
-              if entry then
-                vim.fn.setreg("+", entry)
+              local entries = {}
+              for _, item in ipairs(selected) do
+                local entry = item:match("[!-~].*")
+                if entry then
+                  table.insert(entries, entry)
+                end
+              end
+              if #entries > 0 then
+                vim.fn.setreg("+", table.concat(entries, "\n"))
               end
             end,
             exec_silent = true,
