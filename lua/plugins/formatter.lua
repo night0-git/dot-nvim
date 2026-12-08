@@ -12,6 +12,7 @@ return {
       html = { "prettier" },
       c = { "clang-format" },
       cpp = { "clang-format" },
+      cmake = { "gersemi" },
     },
     -- This will apply for conform.format(), and also format_on_save and
     -- format_after_save.

@@ -60,6 +60,7 @@ return {
         "html-lsp",
         "css-lsp",
         "neocmakelsp",
+        "gersemi",
       },
     },
   },
