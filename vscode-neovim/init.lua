@@ -15,6 +15,9 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 
+vim.opt.number = true
+vim.opt.cursorline = true
+
 local function map(mode, key, func, desc, extra_opts)
   local opts = vim.tbl_extend("force", extra_opts or {}, { desc = desc or "" })
 
