@@ -11,7 +11,6 @@
   "dropbar.nvim": { "branch": "master", "commit": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5" },
   "edge": { "branch": "master", "commit": "7ec78c21bd8f0b2b0b47043bb1e730c561647c72" },
   "everforest-nvim": { "branch": "main", "commit": "a0e9edc57379e8feafc6ba207c26dbb12fc1b6d8" },
-  "fff": { "branch": "main", "commit": "eb584015bb6bb77a3f93e84520a8e47379ab8435" },
   "friendly-snippets": { "branch": "main", "commit": "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
   "fzf-lua": { "branch": "main", "commit": "a5af21be006e596d144c7eb5ec85df832b994604" },
   "github-nvim-theme": { "branch": "main", "commit": "c106c9472154d6b2c74b74565616b877ae8ed31d" },
@@ -67,5 +66,6 @@
   "vim-nightfly-colors": { "branch": "master", "commit": "2c31d07ce05efa92bcb7f893f9c74a846226c898" },
   "vim-tmux-navigator": { "branch": "master", "commit": "fb217852efb294a50a10507fc8d53709696b6e23" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
-  "winshift.nvim": { "branch": "main", "commit": "37468ed6f385dfb50402368669766504c0e15583" }
+  "winshift.nvim": { "branch": "main", "commit": "37468ed6f385dfb50402368669766504c0e15583" },
+  "zdiff.nvim": { "branch": "main", "commit": "2fed32c25c99be11b743f5c984f482e974d8ecf8" }
 }
