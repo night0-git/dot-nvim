@@ -126,3 +126,27 @@ vim.api.nvim_create_autocmd("FileChangedShell", {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Auto-refresh zdiff buffers on enter or focus",
+  group = augroup,
+  pattern = "zdiff",
+  callback = function(event)
+    local buf_group = vim.api.nvim_create_augroup("ZdiffAutoRefresh_" .. event.buf, { clear = true })
+    vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained" }, {
+      group = buf_group,
+      buffer = event.buf,
+      callback = function()
+        vim.schedule(function()
+          if
+            vim.api.nvim_buf_is_valid(event.buf)
+            and vim.api.nvim_get_current_buf() == event.buf
+            and vim.fn.mode() == "n"
+          then
+            pcall(vim.cmd, "silent ZdiffRefresh")
+          end
+        end)
+      end,
+    })
+  end,
+})
