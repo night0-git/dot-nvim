@@ -29,6 +29,7 @@ vim.g.maplocalleader = "\\"
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = {
+    { "nvim-lua/plenary.nvim" },
     { import = "plugins" },
   },
   ui = { border = "rounded" },
