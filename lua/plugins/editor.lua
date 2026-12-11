@@ -212,4 +212,22 @@ return {
       { "<leader>a", "<cmd>AerialToggle<cr>", desc = "Toggle Aerial outline" },
     },
   },
+
+  {
+    "MagicDuck/grug-far.nvim",
+    cmd = { "GrugFar", "GrugFarWithin" },
+    opts = {
+      windowCreationCommand = "tab split",
+    },
+    keys = {
+      {
+        "<leader>s",
+        function()
+          require("grug-far").open()
+        end,
+        mode = { "n", "x" },
+        desc = "Search and replace",
+      },
+    },
+  },
 }

@@ -90,6 +90,7 @@ return {
         "lspinfo",
         "trouble",
         "qf",
+        "grug-far",
       },
       custom_colorcolumn = function()
         return tostring(vim.bo.textwidth > 0 and vim.bo.textwidth or 80)
