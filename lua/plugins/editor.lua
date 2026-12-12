@@ -80,11 +80,6 @@ return {
   },
 
   {
-    "abecodes/tabout.nvim",
-    opts = {},
-  },
-
-  {
     "chrisgrieser/nvim-chainsaw",
     event = "VeryLazy",
     opts = {},
