@@ -35,7 +35,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "ga", function()
       require("fzf-lua").lsp_code_actions({
         filter = function(action)
-          return action.edit ~= nil or action.command ~= nil
+          return action.edit ~= nil or action.command ~= nil or action.data ~= nil
         end,
         silent = true,
       })
