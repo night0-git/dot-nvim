@@ -26,6 +26,13 @@ return {
     "smnatale/remark.nvim",
     event = { "BufReadPost", "BufNewFile" },
     opts = {},
+    config = function(_, opts)
+      require("remark").setup(opts)
+      -- Preserve recording order instead of sorting by file and line.
+      require("remark.exporters.text").sorted = function(comments)
+        return vim.list_slice(comments)
+      end
+    end,
     keys = {
       { "<leader>rc", "<cmd>RemarkComment<cr>", mode = { "n", "x" }, desc = "Remark Comment" },
       { "<leader>rf", "<cmd>RemarkComment!<cr>", desc = "Remark Comment (file)" },
