@@ -16,6 +16,9 @@ return {
           vim.keymap.set("t", "<C-k>", "<C-k>", { buffer = true, nowait = true })
         end,
       },
+      files = {
+        no_ignore = true,
+      },
       colorschemes = {
         actions = {
           ["default"] = function(selected)
