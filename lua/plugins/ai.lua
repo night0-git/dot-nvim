@@ -36,6 +36,7 @@ return {
     keys = {
       { "<leader>rc", "<cmd>RemarkComment<cr>", mode = { "n", "x" }, desc = "Remark Comment" },
       { "<leader>rf", "<cmd>RemarkComment!<cr>", desc = "Remark Comment (file)" },
+      { "<leader>rr", "<cmd>RemarkEdit<cr>", mode = { "n", "x" }, desc = "Remark Edit under cursor" },
       {
         "<leader>rd",
         function()
