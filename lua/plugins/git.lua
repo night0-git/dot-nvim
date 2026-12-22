@@ -90,21 +90,15 @@ return {
     "martindur/zdiff.nvim",
     cmd = "Zdiff",
     keys = {
-      { "<leader>zd", "<cmd>tab split<cr><cmd>Zdiff<cr>", desc = "Zdiff (uncommitted)" },
-      { "<leader>zD", "<cmd>tab split<cr><cmd>Zdiff main<cr>", desc = "Zdiff (vs main)" },
+      { "<leader>zd", "<cmd>Zdiff<cr>", desc = "Zdiff (uncommitted)" },
+      { "<leader>zD", "<cmd>Zdiff main<cr>", desc = "Zdiff (vs main)" },
       { "e", "<cmd>ZdiffOpen<cr>", ft = "zdiff", desc = "Zdiff open" },
       { "<CR>", "<cmd>ZdiffToggle<cr>", ft = "zdiff", desc = "Zdiff toggle" },
       { "R", "<cmd>ZdiffRefresh<cr>", ft = "zdiff", desc = "Zdiff refresh" },
       {
         "q",
         function()
-          local buf = vim.api.nvim_get_current_buf()
-          if vim.fn.tabpagenr("$") > 1 and vim.fn.winnr("$") == 1 then
-            vim.cmd("tabclose")
-          end
-          if vim.api.nvim_buf_is_valid(buf) then
-            vim.api.nvim_buf_delete(buf, {})
-          end
+          Snacks.bufdelete()
         end,
         ft = "zdiff",
         desc = "Zdiff close",
