@@ -38,8 +38,5 @@ return {
     opts = {
       auto_close = false,
     },
-    keys = {
-      { "<leader>mp", "<cmd>MarkdownPreview<cr>", desc = "Markdown Preview" },
-    },
   },
 }

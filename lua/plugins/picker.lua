@@ -56,6 +56,7 @@ return {
       { "<leader>fg", "<cmd>FzfLua git_files<cr>", desc = "Find git files" },
       { "<leader>fb", "<cmd>FzfLua buffers<cr>", desc = "Find buffers" },
       { "<leader>fc", "<cmd>FzfLua colorschemes<cr>", desc = "Find colorschemes" },
+      { "<leader>fo", "<cmd>Obsidian quick_switch<cr>", desc = "Find Obsidian notes" },
     },
   },
 }

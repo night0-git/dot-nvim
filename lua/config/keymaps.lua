@@ -69,6 +69,17 @@ M.map("t", "<C-j>", "<C-\\><C-n><C-w>j")
 M.map("t", "<C-k>", "<C-\\><C-n><C-w>k")
 M.map("t", "<C-l>", "<C-\\><C-n><C-w>l")
 
+-- Multicursor
+M.map("n", "<leader>mc", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  local cursors = vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 })
+  if #cursors > 0 then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  else
+    vim.cmd("nohlsearch")
+  end
+end, "Clear multicursors")
+
 -- Shortcut for closing window, especially useful for fish's vi mode.
 M.map({ "n", "t" }, "<M-q>", function()
   local win = vim.api.nvim_get_current_win()

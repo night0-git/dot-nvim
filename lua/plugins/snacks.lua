@@ -30,6 +30,15 @@ return {
   },
 
   keys = {
+    -- Buffer
+    {
+      "<leader>bd",
+      function()
+        Snacks.bufdelete()
+      end,
+      desc = "Buffer delete",
+    },
+    -- Git
     {
       "<leader>go",
       function()
