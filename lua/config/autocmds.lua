@@ -132,7 +132,8 @@ vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   pattern = "zdiff",
   callback = function(event)
-    local buf_group = vim.api.nvim_create_augroup("ZdiffAutoRefresh_" .. event.buf, { clear = true })
+    local buf_group =
+      vim.api.nvim_create_augroup("ZdiffAutoRefresh_" .. event.buf, { clear = true })
     vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained" }, {
       group = buf_group,
       buffer = event.buf,

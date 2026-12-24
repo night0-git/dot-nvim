@@ -8,10 +8,6 @@ return {
         component_separators = "",
         section_separators = "",
       },
-      sections = {
-        lualine_x = {},
-        lualine_y = { "encoding", "fileformat", "filetype" },
-      },
       extensions = { "lazy", "oil", "fzf" },
     },
   },
@@ -75,26 +71,5 @@ return {
   {
     "kevinhwang91/nvim-hlslens",
     opts = {},
-  },
-
-  {
-    "m4xshen/smartcolumn.nvim",
-    opts = {
-      disabled_filetypes = {
-        "help",
-        "text",
-        "markdown",
-        "lazy",
-        "mason",
-        "checkhealth",
-        "lspinfo",
-        "trouble",
-        "qf",
-        "grug-far",
-      },
-      custom_colorcolumn = function()
-        return tostring(vim.bo.textwidth > 0 and vim.bo.textwidth or 80)
-      end,
-    },
   },
 }
