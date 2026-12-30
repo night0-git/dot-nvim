@@ -5,9 +5,9 @@ return {
     "thehamsta/nvim-dap-virtual-text",
   },
   keys = {
-    { "<leader>dt", "<cmd>DapViewToggle<cr>" },
-    { "<leader>db", "<cmd>DapToggleBreakpoint<cr>" },
-    { "<leader>dc", "<cmd>DapContinue<cr>" },
-    { "<leader>dw", "<cmd>DapViewWatch<cr>" },
+    { "<leader>dt", "<cmd>DapViewToggle<cr>", desc = "Toggle debug view" },
+    { "<leader>db", "<cmd>DapToggleBreakpoint<cr>", desc = "Toggle breakpoint" },
+    { "<leader>dc", "<cmd>DapContinue<cr>", desc = "Resume execution" },
+    { "<leader>dw", "<cmd>DapViewWatch<cr>", desc = "Add to watchlist" },
   },
 }
