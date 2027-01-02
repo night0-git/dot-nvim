@@ -17,22 +17,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
   group = augroup,
   callback = function(event)
     local opts = {
-      nowait = true,
       buffer = event.buf,
     }
     local map = require("config.keymaps").map
-    local lsp = vim.lsp
 
-    map("n", "K", function()
-      lsp.buf.hover()
-    end, "LSP hover documentation", opts)
     map("n", "gd", function()
       require("fzf-lua").lsp_definitions()
     end, "LSP definitions", opts)
     map("n", "gD", function()
       require("fzf-lua").lsp_declarations()
     end, "LSP declarations", opts)
-    map("n", "ga", function()
+    -- These `gr-` binds follow nvim's defaults to reduce config complexity.
+    map({ "n", "x" }, "gra", function()
       require("fzf-lua").lsp_code_actions({
         filter = function(action)
           return action.edit ~= nil or action.command ~= nil or action.data ~= nil
@@ -40,9 +36,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
         silent = true,
       })
     end, "LSP code actions", opts)
-    map("n", "gr", function()
+    map("n", "grr", function()
       require("fzf-lua").lsp_references()
     end, "LSP references", opts)
+    map("n", "gri", function()
+      require("fzf-lua").lsp_implementations()
+    end, "LSP implementations", opts)
+    map("n", "grt", function()
+      require("fzf-lua").lsp_typedefs()
+    end, "LSP type definitions", opts)
     map("n", "<leader>fd", function()
       require("fzf-lua").lsp_workspace_diagnostics()
     end, "LSP diagnostics", opts)
