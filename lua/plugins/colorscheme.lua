@@ -6,10 +6,12 @@ local function scheme_table(scheme, variants, main, opts)
     -- Active colorscheme will be loaded in init.lua.
     lazy = true,
     variants = variants or {},
-    opts = opts or {},
   }
   if main then
     tbl.main = main
+  end
+  if opts then
+    tbl.opts = opts
   end
   return tbl
 end

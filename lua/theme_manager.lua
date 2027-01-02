@@ -1,4 +1,4 @@
-M = {}
+local M = {}
 
 local state_path = vim.fn.stdpath("data") .. "/current_colorscheme.txt"
 

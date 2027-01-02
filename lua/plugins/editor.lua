@@ -81,7 +81,6 @@ return {
 
   {
     "chrisgrieser/nvim-chainsaw",
-    event = "VeryLazy",
     opts = {},
     keys = {
       {
@@ -182,6 +181,7 @@ return {
 
   {
     "windwp/nvim-ts-autotag",
+    event = "InsertEnter",
     opts = {},
   },
 

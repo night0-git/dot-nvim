@@ -7,7 +7,6 @@ end
 return {
   {
     "HakonHarnes/img-clip.nvim",
-    event = "VeryLazy",
     opts = {
       default = {
         dir_path = function()

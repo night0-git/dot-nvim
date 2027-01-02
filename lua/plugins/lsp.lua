@@ -35,6 +35,7 @@ return {
     },
     opts = {
       automatic_enable = {
+        -- Managed by rustaceanvim.
         exclude = { "rust_analyzer" },
       },
     },

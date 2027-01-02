@@ -2,7 +2,7 @@ return {
   "https://github.com/mfussenegger/nvim-dap",
   dependencies = {
     "igorlfs/nvim-dap-view",
-    "thehamsta/nvim-dap-virtual-text",
+    { "thehamsta/nvim-dap-virtual-text", opts = {} },
   },
   keys = {
     { "<leader>dt", "<cmd>DapViewToggle<cr>", desc = "Toggle debug view" },

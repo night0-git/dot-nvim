@@ -61,7 +61,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "FileReadPost" }, {
   callback = function(args)
     -- UFO loads asynchronously so we delay the execution.
     vim.defer_fn(function()
-      if not vim.api.nvim_buf_is_valid(args.buf) then
+      if not vim.api.nvim_buf_is_valid(args.buf) or vim.api.nvim_get_current_buf() ~= args.buf then
         return
       end
 
