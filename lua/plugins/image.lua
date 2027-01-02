@@ -9,15 +9,9 @@ return {
     "HakonHarnes/img-clip.nvim",
     opts = {
       default = {
-        dir_path = function()
-          return is_obsidian_buffer() and "Attachments" or "assets"
-        end,
-        extension = function()
-          return is_obsidian_buffer() and "webp" or "png"
-        end,
-        process_cmd = function()
-          return is_obsidian_buffer() and "magick - -quality 85 webp:-" or ""
-        end,
+        dir_path = function() return is_obsidian_buffer() and "Attachments" or "assets" end,
+        extension = function() return is_obsidian_buffer() and "webp" or "png" end,
+        process_cmd = function() return is_obsidian_buffer() and "magick - -quality 85 webp:-" or "" end,
         prompt_for_file_name = false,
       },
     },

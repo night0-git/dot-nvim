@@ -2,9 +2,7 @@ local M = {}
 
 local state_path = vim.fn.stdpath("data") .. "/current_colorscheme.txt"
 
-local function trimmed(str)
-  return str:gsub("^%s*(.-)%s*$", "%1")
-end
+local function trimmed(str) return str:gsub("^%s*(.-)%s*$", "%1") end
 
 local set_scheme = vim.cmd.colorscheme
 

@@ -13,9 +13,7 @@ return {
       },
     },
     event = "InsertEnter",
-    init = function()
-      vim.g.copilot_nes_debounce = 150
-    end,
+    init = function() vim.g.copilot_nes_debounce = 150 end,
     opts = {
       suggestion = {
         enabled = false,
@@ -49,19 +47,12 @@ return {
     config = function(_, opts)
       require("remark").setup(opts)
       -- Preserve recording order instead of sorting by file and line.
-      require("remark.exporters.text").sorted = function(comments)
-        return vim.list_slice(comments)
-      end
+      require("remark.exporters.text").sorted = function(comments) return vim.list_slice(comments) end
     end,
     keys = {
       { "<leader>rc", "<cmd>RemarkComment<cr>", mode = { "n", "x" }, desc = "Remark Comment" },
       { "<leader>rf", "<cmd>RemarkComment!<cr>", desc = "Remark Comment (file)" },
-      {
-        "<leader>rr",
-        "<cmd>RemarkEdit<cr>",
-        mode = { "n", "x" },
-        desc = "Remark Edit under cursor",
-      },
+      { "<leader>rr", "<cmd>RemarkEdit<cr>", mode = { "n", "x" }, desc = "Remark Edit under cursor" },
       {
         "<leader>rd",
         function()

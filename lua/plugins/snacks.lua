@@ -31,20 +31,8 @@ return {
 
   keys = {
     -- Buffer
-    {
-      "<leader>bd",
-      function()
-        Snacks.bufdelete()
-      end,
-      desc = "Buffer delete",
-    },
+    { "<leader>bd", function() Snacks.bufdelete() end, desc = "Buffer delete" },
     -- Git
-    {
-      "<leader>go",
-      function()
-        Snacks.gitbrowse()
-      end,
-      desc = "Open in browser (git)",
-    },
+    { "<leader>go", function() Snacks.gitbrowse() end, desc = "Open in browser (git)" },
   },
 }

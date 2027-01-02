@@ -16,41 +16,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
   desc = "LSP keymaps",
   group = augroup,
   callback = function(event)
-    local opts = {
-      buffer = event.buf,
-    }
+    local opts = { buffer = event.buf }
     local map = require("config.keymaps").map
 
-    map("n", "gd", function()
-      require("fzf-lua").lsp_definitions()
-    end, "LSP definitions", opts)
-    map("n", "gD", function()
-      require("fzf-lua").lsp_declarations()
-    end, "LSP declarations", opts)
+    map("n", "gd", function() require("fzf-lua").lsp_definitions() end, "LSP definitions", opts)
+    map("n", "gD", function() require("fzf-lua").lsp_declarations() end, "LSP declarations", opts)
     -- These `gr-` binds follow nvim's defaults to reduce config complexity.
     map({ "n", "x" }, "gra", function()
       require("fzf-lua").lsp_code_actions({
-        filter = function(action)
-          return action.edit ~= nil or action.command ~= nil or action.data ~= nil
-        end,
+        filter = function(action) return action.edit ~= nil or action.command ~= nil or action.data ~= nil end,
         silent = true,
       })
     end, "LSP code actions", opts)
-    map("n", "grr", function()
-      require("fzf-lua").lsp_references()
-    end, "LSP references", opts)
-    map("n", "gri", function()
-      require("fzf-lua").lsp_implementations()
-    end, "LSP implementations", opts)
-    map("n", "grt", function()
-      require("fzf-lua").lsp_typedefs()
-    end, "LSP type definitions", opts)
-    map("n", "<leader>fd", function()
-      require("fzf-lua").lsp_workspace_diagnostics()
-    end, "LSP diagnostics", opts)
-    map("n", "<leader>fD", function()
-      require("fzf-lua").lsp_document_diagnostics()
-    end, "LSP buffer diagnostics", opts)
+    map("n", "grr", function() require("fzf-lua").lsp_references() end, "LSP references", opts)
+    map("n", "gri", function() require("fzf-lua").lsp_implementations() end, "LSP implementations", opts)
+    map("n", "grt", function() require("fzf-lua").lsp_typedefs() end, "LSP type definitions", opts)
+    map("n", "<leader>fd", function() require("fzf-lua").lsp_workspace_diagnostics() end, "LSP diagnostics", opts)
+    map("n", "<leader>fD", function() require("fzf-lua").lsp_document_diagnostics() end, "LSP buffer diagnostics", opts)
 
     Snacks.toggle.inlay_hints():map("<leader>uh", opts)
   end,
@@ -134,8 +116,7 @@ vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   pattern = "zdiff",
   callback = function(event)
-    local buf_group =
-      vim.api.nvim_create_augroup("ZdiffAutoRefresh_" .. event.buf, { clear = true })
+    local buf_group = vim.api.nvim_create_augroup("ZdiffAutoRefresh_" .. event.buf, { clear = true })
     vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained" }, {
       group = buf_group,
       buffer = event.buf,

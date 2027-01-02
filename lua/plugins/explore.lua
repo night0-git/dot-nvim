@@ -27,13 +27,7 @@ return {
     },
 
     keys = {
-      {
-        "<leader>o",
-        function()
-          require("oil").toggle_float()
-        end,
-        desc = "Open file explorer (Oil)",
-      },
+      { "<leader>o", function() require("oil").toggle_float() end, desc = "Open file explorer (Oil)" },
     },
   },
 

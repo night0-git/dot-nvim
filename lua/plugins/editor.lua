@@ -49,9 +49,7 @@ return {
     dependencies = "kevinhwang91/promise-async",
     lazy = false, -- lazy-load causes a lot of errors
     opts = {
-      provider_selector = function()
-        return { "treesitter", "indent" }
-      end,
+      provider_selector = function() return { "treesitter", "indent" } end,
     },
     config = function(_, opts)
       vim.opt.foldcolumn = "0"
@@ -62,20 +60,8 @@ return {
       require("ufo").setup(opts)
     end,
     keys = {
-      {
-        "zR",
-        function()
-          require("ufo").openAllFolds()
-        end,
-        desc = "Open all folds",
-      },
-      {
-        "zM",
-        function()
-          require("ufo").closeAllFolds()
-        end,
-        desc = "Close all folds",
-      },
+      { "zR", function() require("ufo").openAllFolds() end, desc = "Open all folds" },
+      { "zM", function() require("ufo").closeAllFolds() end, desc = "Close all folds" },
     },
   },
 
@@ -83,55 +69,13 @@ return {
     "chrisgrieser/nvim-chainsaw",
     opts = {},
     keys = {
-      {
-        "<leader>ll",
-        function()
-          require("chainsaw").variableLog()
-        end,
-        desc = "Log variable",
-      },
-      {
-        "<leader>lo",
-        function()
-          require("chainsaw").objectLog()
-        end,
-        desc = "Log object",
-      },
-      {
-        "<leader>lt",
-        function()
-          require("chainsaw").typeLog()
-        end,
-        desc = "Log type",
-      },
-      {
-        "<leader>la",
-        function()
-          require("chainsaw").assertLog()
-        end,
-        desc = "Log assertion",
-      },
-      {
-        "<leader>lm",
-        function()
-          require("chainsaw").messageLog()
-        end,
-        desc = "Log message",
-      },
-      {
-        "<leader>ld",
-        function()
-          require("chainsaw").debugLog()
-        end,
-        desc = "Debug statement",
-      },
-      {
-        "<leader>lr",
-        function()
-          require("chainsaw").removeLogs()
-        end,
-        desc = "Remove logs",
-      },
+      { "<leader>ll", function() require("chainsaw").variableLog() end, desc = "Log variable" },
+      { "<leader>lo", function() require("chainsaw").objectLog() end, desc = "Log object" },
+      { "<leader>lt", function() require("chainsaw").typeLog() end, desc = "Log type" },
+      { "<leader>la", function() require("chainsaw").assertLog() end, desc = "Log assertion" },
+      { "<leader>lm", function() require("chainsaw").messageLog() end, desc = "Log message" },
+      { "<leader>ld", function() require("chainsaw").debugLog() end, desc = "Debug statement" },
+      { "<leader>lr", function() require("chainsaw").removeLogs() end, desc = "Remove logs" },
     },
   },
 
@@ -156,26 +100,10 @@ return {
     },
     cmd = "Trouble",
     keys = {
-      {
-        "<leader>xx",
-        "<cmd>Trouble diagnostics toggle<cr>",
-        desc = "Diagnostics (Trouble)",
-      },
-      {
-        "<leader>xX",
-        "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
-        desc = "Buffer Diagnostics (Trouble)",
-      },
-      {
-        "<leader>xL",
-        "<cmd>Trouble loclist toggle<cr>",
-        desc = "Location List (Trouble)",
-      },
-      {
-        "<leader>xQ",
-        "<cmd>Trouble qflist toggle<cr>",
-        desc = "Quickfix List (Trouble)",
-      },
+      { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
+      { "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
+      { "<leader>xL", "<cmd>Trouble loclist toggle<cr>", desc = "Location List (Trouble)" },
+      { "<leader>xQ", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix List (Trouble)" },
     },
   },
 
@@ -215,14 +143,7 @@ return {
       windowCreationCommand = "tab split",
     },
     keys = {
-      {
-        "<leader>s",
-        function()
-          require("grug-far").open()
-        end,
-        mode = { "n", "x" },
-        desc = "Search and replace",
-      },
+      { "<leader>s", function() require("grug-far").open() end, mode = { "n", "x" }, desc = "Search and replace" },
     },
   },
 }

@@ -21,12 +21,6 @@ return {
     },
   },
   keys = {
-    {
-      "<leader>F",
-      function()
-        require("conform").format()
-      end,
-      desc = "Format buffer",
-    },
+    { "<leader>F", function() require("conform").format() end, desc = "Format buffer" },
   },
 }

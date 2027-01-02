@@ -37,6 +37,8 @@ end, {
   desc = "Set active colorscheme and persist it to a text file",
 })
 
-vim.api.nvim_create_user_command("Q", function(opts)
-  Snacks.bufdelete({ force = opts.bang })
-end, { bang = true, desc = "Delete current buffer without closing window" })
+vim.api.nvim_create_user_command(
+  "Q",
+  function(opts) Snacks.bufdelete({ force = opts.bang }) end,
+  { bang = true, desc = "Delete current buffer without closing window" }
+)

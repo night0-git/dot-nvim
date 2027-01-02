@@ -87,9 +87,7 @@ M.map({ "n", "t" }, "<M-q>", function()
   pcall(vim.api.nvim_win_close, win, false)
 end, "Close any window, including terminals")
 
-function M.feed_keys(key)
-  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(key, true, false, true), "n", false)
-end
+function M.feed_keys(key) vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(key, true, false, true), "n", false) end
 
 -- Close floating window with Esc key. Any window can be assigned a tag 'float'
 -- to be closed by Esc.
@@ -126,13 +124,9 @@ local function smart_copy(file_name_pattern)
   end
 end
 
-M.map({ "n", "v" }, "<leader>y", function()
-  smart_copy("%:p:.")
-end, "Smart copy (relative)")
+M.map({ "n", "v" }, "<leader>y", function() smart_copy("%:p:.") end, "Smart copy (relative)")
 
-M.map({ "n", "v" }, "<leader>Y", function()
-  smart_copy("%:p")
-end, "Smart copy (absolute)")
+M.map({ "n", "v" }, "<leader>Y", function() smart_copy("%:p") end, "Smart copy (absolute)")
 
 local function hardwrap(keys)
   local tw = vim.bo.textwidth
@@ -148,9 +142,7 @@ local function hardwrap(keys)
   end
 end
 
-M.map("n", "<leader>w", function()
-  hardwrap("gwip")
-end, "Hard-wrap paragraph")
+M.map("n", "<leader>w", function() hardwrap("gwip") end, "Hard-wrap paragraph")
 
 M.map("x", "<leader>w", function()
   -- Exit visual mode first so gv reselects the range cleanly for gw.

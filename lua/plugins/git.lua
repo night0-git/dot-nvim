@@ -31,58 +31,23 @@ return {
         end,
         desc = "Previous hunk",
       },
-      {
-        "<leader>hp",
-        function()
-          require("gitsigns").preview_hunk()
-        end,
-        desc = "Preview hunk",
-      },
+      { "<leader>hp", function() require("gitsigns").preview_hunk() end, desc = "Preview hunk" },
+      { "<leader>hs", function() require("gitsigns").stage_hunk() end, desc = "Stage hunk" },
+      { "<leader>hr", function() require("gitsigns").reset_hunk() end, desc = "Reset hunk" },
       {
         "<leader>hs",
-        function()
-          require("gitsigns").stage_hunk()
-        end,
-        desc = "Stage hunk",
-      },
-      {
-        "<leader>hr",
-        function()
-          require("gitsigns").reset_hunk()
-        end,
-        desc = "Reset hunk",
-      },
-      {
-        "<leader>hs",
-        function()
-          require("gitsigns").stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-        end,
+        function() require("gitsigns").stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
         mode = "v",
         desc = "Stage selected lines",
       },
       {
         "<leader>hr",
-        function()
-          require("gitsigns").reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-        end,
+        function() require("gitsigns").reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
         mode = "v",
         desc = "Reset selected lines",
       },
-      {
-        "<leader>hb",
-        function()
-          require("gitsigns").blame_line({ full = true })
-        end,
-        desc = "Blame line",
-      },
-      {
-        "ih",
-        function()
-          require("gitsigns").select_hunk()
-        end,
-        mode = { "o", "x" },
-        desc = "Select hunk",
-      },
+      { "<leader>hb", function() require("gitsigns").blame_line({ full = true }) end, desc = "Blame line" },
+      { "ih", function() require("gitsigns").select_hunk() end, mode = { "o", "x" }, desc = "Select hunk" },
     },
   },
 
@@ -95,14 +60,7 @@ return {
       { "e", "<cmd>ZdiffOpen<cr>", ft = "zdiff", desc = "Zdiff open" },
       { "<CR>", "<cmd>ZdiffToggle<cr>", ft = "zdiff", desc = "Zdiff toggle" },
       { "R", "<cmd>ZdiffRefresh<cr>", ft = "zdiff", desc = "Zdiff refresh" },
-      {
-        "q",
-        function()
-          Snacks.bufdelete()
-        end,
-        ft = "zdiff",
-        desc = "Zdiff close",
-      },
+      { "q", function() Snacks.bufdelete() end, ft = "zdiff", desc = "Zdiff close" },
     },
   },
 }
