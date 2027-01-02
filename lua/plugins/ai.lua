@@ -1,18 +1,38 @@
 return {
   {
     "zbirenbaum/copilot.lua",
-    dependencies = { "copilotlsp-nvim/copilot-lsp" },
-    event = "InsertEnter",
-    opts = {
-      suggestion = {
-        auto_trigger = true,
-      },
-      nes = {
-        enable = true,
-        auto_trigger = true,
+    dependencies = {
+      {
+        "copilotlsp-nvim/copilot-lsp",
+        opts = {
+          nes = {
+            move_count_threshold = 10, -- vertical cursor moves before the diff disappears
+            count_horizontal_moves = false,
+          },
+        },
       },
     },
-    config = function()
+    event = "InsertEnter",
+    init = function()
+      vim.g.copilot_nes_debounce = 150
+    end,
+    opts = {
+      suggestion = {
+        enabled = false,
+      },
+      nes = {
+        enabled = true,
+        auto_trigger = true,
+        keymap = {
+          accept_and_goto = "<M-a>",
+          accept = "<M-e>",
+          dismiss = "<Esc>",
+        },
+      },
+    },
+    config = function(_, opts)
+      require("copilot").setup(opts)
+
       local m = require("config.keymaps")
       m.map("i", "<Esc>", function()
         if not require("copilot-lsp.nes").clear() then
